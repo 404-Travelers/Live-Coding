@@ -1,5 +1,6 @@
 package com.live_coding.demo.owners.dtos;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -13,6 +14,8 @@ public record OwnerRequest(
         String surname,
 
         @NotBlank (message = "Email is required")
+        @Email(message = "Email must be valid")
+        @Size(min=2, max=100, message= "Email must be between 2 and 100 characters")
         String email
 ) {
 }
